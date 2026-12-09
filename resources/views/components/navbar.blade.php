@@ -9,6 +9,9 @@
 
         @auth
             <span class="ml-auto text-sm text-gray-600">{{ auth()->user()->name }}</span>
+            @can('manage-categories')
+                <x-nav-link to="admin.categories.index" match="admin.categories.*">Catégories</x-nav-link>
+            @endcan
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="text-sm text-indigo-600 hover:underline">Déconnexion</button>
