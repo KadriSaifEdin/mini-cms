@@ -16,6 +16,9 @@
             @can('manage-tags')
                 <x-nav-link to="admin.tags.index" match="admin.tags.*">Tags</x-nav-link>
             @endcan
+            @can('manage-tags')
+                <x-nav-link to="admin.users.index" match="admin.users.*">Utilisateurs</x-nav-link>
+            @endcan
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="text-sm text-indigo-600 hover:underline">Déconnexion</button>
