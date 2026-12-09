@@ -72,3 +72,20 @@ it('keeps the category back office for admins', function () {
     $this->actingAs(User::factory()->create())->get(route('admin.categories.index'))->assertForbidden();
     $this->actingAs(User::factory()->admin()->create())->get(route('admin.categories.index'))->assertOk();
 });
+
+it('shows only the current user articles, including drafts', function () {
+    $author = User::factory()->create();
+    $otherAuthor = User::factory()->create();
+    $ownPost = Post::factory()->create(['title' => 'Article de mon compte', 'user_id' => $author->id]);
+    Post::factory()->create(['title' => 'Article d’un autre compte', 'user_id' => $otherAuthor->id]);
+
+    $this->actingAs($author)->get(route('my-posts'))
+        ->assertOk()
+        ->assertSee('Mes articles')
+        ->assertSee($ownPost->title)
+        ->assertDontSee('Article d’un autre compte');
+});
+
+it('redirects a guest from my posts to login', function () {
+    $this->get(route('my-posts'))->assertRedirect(route('login'));
+});

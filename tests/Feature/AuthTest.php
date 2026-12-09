@@ -45,6 +45,20 @@ it('logs in with valid credentials', function () {
     $this->assertAuthenticatedAs($user);
 });
 
+it('sets the remember cookie when remember me is checked', function () {
+    $user = User::factory()->create(['email' => 'remember@example.com', 'password' => Hash::make('secret123')]);
+
+    $response = $this->post(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'secret123',
+        'remember' => '1',
+    ]);
+
+    $response->assertRedirect(route('home'));
+    expect($user->fresh()->remember_token)->not->toBeNull();
+    expect(collect($response->headers->getCookies())->contains(fn ($cookie) => str_starts_with($cookie->getName(), 'remember_web_')))->toBeTrue();
+});
+
 it('logs out and invalidates the session', function () {
     $user = User::factory()->create();
 

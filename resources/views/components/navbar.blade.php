@@ -9,6 +9,7 @@
 
         @auth
             <span class="ml-auto text-sm text-gray-600">{{ auth()->user()->name }}</span>
+            <x-nav-link to="my-posts">Mes articles</x-nav-link>
             @can('manage-categories')
                 <x-nav-link to="admin.categories.index" match="admin.categories.*">Catégories</x-nav-link>
             @endcan
