@@ -23,6 +23,32 @@ it('redirects a guest to the login page', function () {
     $this->get(route('posts.edit', $post))->assertRedirect(route('login'));
 });
 
+it('lets a guest view a published post but forbids viewing a draft', function () {
+    $published = Post::factory()->published()->create();
+    $draft = Post::factory()->create();
+
+    $this->get(route('posts.show', $published))->assertOk();
+    $this->get(route('posts.show', $draft))->assertForbidden();
+});
+
+it('shows only published posts to guests', function () {
+    Post::factory()->published()->create(['title' => 'Article public']);
+    Post::factory()->create(['title' => 'Brouillon privé']);
+
+    $this->get(route('posts.index'))
+        ->assertOk()
+        ->assertSee('Article public')
+        ->assertDontSee('Brouillon privé');
+});
+
+it('shows a draft to its author and to an admin', function () {
+    $author = User::factory()->create();
+    $draft = Post::factory()->create(['title' => 'Mon brouillon', 'user_id' => $author->id]);
+
+    $this->actingAs($author)->get(route('posts.show', $draft))->assertOk();
+    $this->actingAs(User::factory()->admin()->create())->get(route('posts.show', $draft))->assertOk();
+});
+
 it('records the logged-in user as the author', function () {
     $author = User::factory()->create();
 
