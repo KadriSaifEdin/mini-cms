@@ -28,6 +28,7 @@ return [
         'excerpt' => 'extrait',
         'is_published' => 'publication',
         'name' => 'nom',
+        'per_page' => 'nombre par page',
         'slug' => 'slug',
         'tags' => 'tags',
         'tags.*' => 'tag',
