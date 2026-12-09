@@ -24,6 +24,7 @@ return [
 
     'attributes' => [
         'body' => 'contenu',
+        'category' => 'catégorie',
         'category_id' => 'catégorie',
         'excerpt' => 'extrait',
         'is_published' => 'publication',
