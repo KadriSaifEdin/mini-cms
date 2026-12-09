@@ -1,217 +1,159 @@
 # Mini-CMS
 
-Projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 13, PHP 8.3+), 3e année MDW, ISET Sidi Bouzid.
+## Description
+
+Mini-CMS est une plateforme Laravel de publication d'articles réalisée pour l'Atelier Framework Côté Serveur à l'ISET Sidi Bouzid. Elle fournit un site public, un espace de gestion avec rôles, et une API JSON consommable par Postman, une application ou un script.
 
 Auteur : Kadri Saif Edin, groupe MDW3.2.
 
-Mini-CMS évoluera au fil du semestre vers une petite plateforme de publication : pages publiques, back-office 
-authentifié, API JSON et tests Pest. Chaque session se termine par un tag Git (`lab-01`, `lab-01b`, puis un tag par 
-session).
+## Fonctionnalités
 
-## État actuel (tag lab-08)
-
-- `GET /api/categories` et `GET /api/categories/{category}`, avec le nombre d'articles publiés de chaque catégorie.
-- `GET /api/posts?category=<slug>&tag=<slug>` : filtres par catégorie et par tag, comparaison exacte, slug inconnu refusé (422).
-- `POST /api/login` renvoie un jeton Sanctum ; `POST /api/logout` le révoque.
-- `POST`, `PUT/PATCH` et `DELETE /api/posts` protégés par `auth:sanctum`, avec les mêmes Form Requests et la même `PostPolicy` que le site (401, 403 et 422 en JSON).
-- Tests Pest `ApiReadTest` et `ApiWriteTest`.
-## Données de démonstration
-
-Après un clone, reconstruire la base avec `php artisan migrate:fresh --seed`. Attention : cette commande vide la base avant de la remplir.
-
-## Routes disponibles
-
-| Méthode | URI | Nom | Action |
-|---|---|---|---|
-| GET | `/` | `home` | `PageController@home` |
-| GET | `/a-propos` | `about` | `PageController@about` |
-| GET | `/heure` | `time` | `PageController@time` |
-| GET | `/posts` | `posts.index` | `PostController@index` |
-| GET | `/posts/archive/{year}` | `posts.archive` | `PostController@archive` |
-| GET | `/posts/categorie/{category:slug}` | `posts.category` | `PostController@byCategory` |
-| GET | `/posts/tag/{tag:slug}` | `posts.tag` | `PostController@byTag` |
-| GET | `/posts/create` | `posts.create` | `PostController@create` |
-| POST | `/posts` | `posts.store` | `PostController@store` |
-| GET | `/posts/{post}` | `posts.show` | `PostController@show` |
-| GET | `/posts/{post}/edit` | `posts.edit` | `PostController@edit` |
-| PUT | `/posts/{post}` | `posts.update` | `PostController@update` |
-| DELETE | `/posts/{post}` | `posts.destroy` | `PostController@destroy` |
-| PATCH | `/posts/{post}/publication` | `posts.publication` | `PostController@togglePublication` |
-| GET | `/admin/categories` | `admin.categories.index` | `CategoryController@index` |
-| GET | `/admin/categories/create` | `admin.categories.create` | `CategoryController@create` |
-| POST | `/admin/categories` | `admin.categories.store` | `CategoryController@store` |
-| GET | `/admin/categories/{category}/edit` | `admin.categories.edit` | `CategoryController@edit` |
-| PUT | `/admin/categories/{category}` | `admin.categories.update` | `CategoryController@update` |
-| DELETE | `/admin/categories/{category}` | `admin.categories.destroy` | `CategoryController@destroy` |
-| GET | `/admin/tags` | `admin.tags.index` | `TagController@index` |
-| GET | `/admin/tags/create` | `admin.tags.create` | `TagController@create` |
-| POST | `/admin/tags` | `admin.tags.store` | `TagController@store` |
-| GET | `/admin/tags/{tag}/edit` | `admin.tags.edit` | `TagController@edit` |
-| PUT | `/admin/tags/{tag}` | `admin.tags.update` | `TagController@update` |
-| DELETE | `/admin/tags/{tag}` | `admin.tags.destroy` | `TagController@destroy` |
-| GET | `/admin/utilisateurs` | `admin.users.index` | `UserRoleController@index` |
-| PATCH | `/admin/utilisateurs/{user}/role` | `admin.users.role` | `UserRoleController@updateRole` |
-| GET | `/inscription` | `register` | `Auth\RegisterController@create` |
-| POST | `/inscription` | `register.store` | `Auth\RegisterController@store` |
-| GET | `/connexion` | `login` | `Auth\LoginController@create` |
-| POST | `/connexion` | `login.store` | `Auth\LoginController@store` |
-| POST | `/deconnexion` | `logout` | `Auth\LoginController@destroy` |
-| GET | `/mes-articles` | `my-posts` | `PostController@myPosts` |
-| GET | `/api/posts` | `api.posts.index` | `Api\PostController@index` |
-| GET | `/api/posts/{post}` | `api.posts.show` | `Api\PostController@show` |
-| GET | `/api/categories` | `api.categories.index` | `Api\CategoryController@index` |
-| GET | `/api/categories/{category}` | `api.categories.show` | `Api\CategoryController@show` |
-| POST | `/api/login` | `api.login` | `Api\AuthController@login` |
-| POST | `/api/logout` | `api.logout` | `Api\AuthController@logout` |
-| POST | `/api/posts` | `api.posts.store` | `Api\PostController@store` |
-| PUT/PATCH | `/api/posts/{post}` | `api.posts.update` | `Api\PostController@update` |
-| DELETE | `/api/posts/{post}` | `api.posts.destroy` | `Api\PostController@destroy` |
-
-## Prérequis
-
-- PHP et Composer (PHP 8.3 ou plus depuis [PHP Downloads](https://www.php.net/downloads), avec les extensions `curl`, 
-`fileinfo`, `mbstring`, `openssl`, `pdo_sqlite`, `sqlite3` et `zip` activées dans `php.ini`, et Composer depuis 
-[Composer](https://getcomposer.org)).
-- Node.js LTS et npm.
-- Git.
+- Consultation et recherche des articles publiés, par catégorie, tag et archive.
+- Comptes auteur et administrateur, avec gestion des articles et modération dans le back-office.
+- API de lecture des articles, catégories et tags, incluant pagination et filtres `category` et `tag`.
+- API d'écriture des articles protégée par des jetons Sanctum, les Form Requests et `PostPolicy`.
+- Tests automatisés Pest pour les pages, rôles, articles et API.
 
 ## Installation
 
-### Bash (Git Bash, macOS, Linux)
+Prérequis : PHP 8.3 ou plus avec les extensions `curl`, `fileinfo`, `mbstring`, `openssl`, `pdo_sqlite`, `sqlite3` et `zip`, Composer 2, Node.js LTS avec npm, et Git.
+
+### Bash
 
 ```bash
 git clone https://github.com/KadriSaifEdin/mini-cms.git
 cd mini-cms
 composer install
 npm install
+npm run build
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
-php artisan migrate
+php artisan migrate:fresh --seed
+php artisan test
 composer run dev
 ```
 
-### PowerShell (Windows)
+### PowerShell
 
 ```powershell
 git clone https://github.com/KadriSaifEdin/mini-cms.git
-cd mini-cms
+Set-Location mini-cms
 composer install
 npm install
+npm run build
 copy .env.example .env
 php artisan key:generate
-New-Item database\database.sqlite -ItemType File
-php artisan migrate
+php artisan migrate:fresh --seed
+php artisan test
 composer run dev
 ```
 
-Ouvrir ensuite [http://localhost:8000](http://localhost:8000) (adresse de l'application, différente de l'adresse de 
-Vite sur le port 5173).
+La base de données utilise SQLite, configurée dans `.env.example`. `migrate:fresh --seed` recrée la base et les données de démonstration. Le serveur de développement ouvre l'application sur [http://localhost:8000](http://localhost:8000).
+
+## Comptes de test
+
+Après `php artisan migrate:fresh --seed` :
+
+| Rôle | Adresse e-mail | Mot de passe |
+|---|---|---|
+| Administrateur | `test@example.com` | `password` |
+| Auteur | créé aléatoirement par le seeder | `password` |
+
+## API
+
+Toutes les réponses sont en JSON. Les listes de posts sont paginées (5 éléments par défaut, maximum 50). Les filtres `category` et `tag` acceptent les slugs existants.
+
+### Endpoints
+
+| Méthode | URL | Accès | Description |
+|---|---|---|---|
+| GET | `/api/posts` | Public | Articles publiés, pagination et filtres `category`, `tag`, `per_page` |
+| GET | `/api/posts/{post}` | Public | Détail d'un article consultable |
+| GET | `/api/categories` | Public | Catégories et nombre d'articles publiés |
+| GET | `/api/categories/{category}` | Public | Détail d'une catégorie |
+| GET | `/api/tags` | Public | Tags et nombre d'articles publiés |
+| GET | `/api/tags/{tag}` | Public | Détail d'un tag |
+| POST | `/api/login` | Public | Connexion et création d'un jeton |
+| POST | `/api/logout` | Jeton requis | Révocation du jeton courant |
+| POST | `/api/posts` | Jeton requis | Création d'un article |
+| PUT/PATCH | `/api/posts/{post}` | Jeton requis | Modification autorisée par `PostPolicy` |
+| DELETE | `/api/posts/{post}` | Jeton requis | Suppression autorisée par `PostPolicy` |
+
+### Authentification par jeton
+
+Envoyez `POST /api/login` avec `Accept: application/json` et un corps JSON contenant `email` et `password`. La réponse contient un jeton Sanctum. Pour les écritures protégées, transmettez-le dans chaque requête avec `Authorization: Bearer <jeton>`. `POST /api/logout` révoque le jeton présenté. N'enregistrez jamais un vrai jeton dans le dépôt ou dans une capture.
+
+### Codes d'erreur
+
+| Code | Signification |
+|---|---|
+| 401 | Jeton absent, invalide ou révoqué |
+| 403 | L'utilisateur connecté n'est pas autorisé par la Policy |
+| 404 | Article, catégorie ou tag inconnu/non consultable |
+| 422 | Données invalides, filtre inconnu ou pagination hors limites |
+| 204 | Déconnexion réussie, sans corps de réponse |
+
+### Exemple curl.exe
+
+Remplacez `VOTRE_JETON` par un jeton obtenu via `POST /api/login` :
+
+```powershell
+curl.exe -X POST -H "Accept: application/json" -H "Authorization: Bearer VOTRE_JETON" http://localhost:8000/api/logout
+```
+
+La déconnexion répond `204 No Content`.
 
 ## Captures d'écran
 
-### Page d'accueil
+### Session 01
 
-![Page d'accueil de Mini-CMS](screenshots/s01-accueil.png)
+![Accueil initial](screenshots/s01-accueil.png)
+![Première liste de routes](screenshots/s01-route-list.png)
 
-### Liste des routes
-
-![Sortie de php artisan route:list](screenshots/s01-route-list.png)
-
-### Page À propos
+### Sessions 02 à 10
 
 ![Page À propos](screenshots/s02-a-propos.png)
-
-### Accueil avec le layout
-
-![Page d'accueil avec le layout](screenshots/s03-accueil.png)
-
-### Liste des articles
-
+![Accueil avec layout](screenshots/s03-accueil.png)
 ![Liste des articles](screenshots/s03-articles.png)
-
-### Détail d'un article
-
 ![Détail d'un article](screenshots/s03-article.png)
+![Articles session 04](screenshots/s04-articles.png)
+![Pagination session 05](screenshots/s05-articles.png)
+![Erreurs de validation](screenshots/s05-formulaire.png)
+![Modification session 06](screenshots/s06-modification.png)
+![Suppression session 06](screenshots/s06-suppression.png)
+![Relations session 07](screenshots/s07-liste-relations.png)
+![Détail et tags session 07](screenshots/s07-detail-tags.png)
+![Formulaire avec relations](screenshots/s08-formulaire-relations.png)
+![Filtre catégorie](screenshots/s08-page-categorie.png)
+![Flash de création](screenshots/s09-message-flash.png)
+![Article introuvable](screenshots/s09-article-introuvable.png)
+![Validation administrateur](screenshots/s10-validation.png)
+![Page 404](screenshots/s10-404.png)
 
-### Session 04
+### Sessions 11 et 12
 
-![Liste des articles](screenshots/s04-articles.png)
+![Compte connecté](screenshots/s11-connexion.png)
+![Accès refusé à la modification d'un autre auteur](screenshots/s11-interdit.png)
+![Accès administrateur refusé à un auteur](screenshots/s12-admin-interdit.png)
+![Menu d'un auteur](screenshots/s12-menu-auteur.png)
 
-### Session 05
+### Sessions 13 à 15
 
-![Liste paginée des articles](screenshots/s05-articles.png)
+![Liste paginée de l'API dans Postman](screenshots/s13-postman-liste.png)
+![Validation per_page dans Postman](screenshots/s13-postman-422.png)
+![Création API 201 dans Postman](screenshots/s14-postman-201.png)
+![Modification non autorisée 403 dans Postman](screenshots/s14-postman-403.png)
 
-![Formulaire avec erreurs de validation](screenshots/s05-formulaire.png)
+## Choix d'architecture
 
-### Session 06
+### Pourquoi les écritures de l'API passent par PostPolicy
 
-![Formulaire de modification prérempli](screenshots/s06-modification.png)
+Le site et l'API doivent appliquer les mêmes droits. `PostPolicy` garde la règle de propriété au même endroit : un auteur ne peut modifier ou supprimer que ses propres articles, quelle que soit la porte d'entrée. Ça évite qu'une route API devienne un moyen de contourner l'autorisation du site.
 
-![Confirmation de suppression](screenshots/s06-suppression.png)
+### Pourquoi preventLazyLoading est activé
 
-### Session 07
+Une liste d'articles affiche leur auteur, catégorie et tags. Sans chargement anticipé, l'application risque de lancer une requête séparée pour chaque relation et chaque article (problème N+1). Les contrôleurs chargent explicitement ces relations avec `with()`. En développement, `preventLazyLoading` révèle les oublis immédiatement ; en production il ne bloque pas les pages destinées aux visiteurs.
 
-![Liste des articles avec leur catégorie, leur auteur et leurs tags](screenshots/s07-liste-relations.png)
+### Pourquoi l'API utilise des jetons et non la session
 
-![Page d'un article avec ses tags et les articles de la même catégorie](screenshots/s07-detail-tags.png)
-
-### Session 08
-
-![Formulaire de modification avec la catégorie et les tags](screenshots/s08-formulaire-relations.png)
-
-![Page des articles d'une catégorie](screenshots/s08-page-categorie.png)
-
-### Session 09
-
-![Page d'un article avec le message flash « Article créé. »](screenshots/s09-message-flash.png)
-
-![Page Article introuvable pour un identifiant inexistant](screenshots/s09-article-introuvable.png)
-
-### Session 10
-
-Back-office des catégories et des tags, messages de validation en français, pages 404 et 503 dans le layout du site.
-
-![Formulaire de catégorie envoyé vide, avec les messages de validation en français](screenshots/s10-validation.png)
-
-![Page 404 du site pour une adresse inconnue](screenshots/s10-404.png)
-
-### Session 11
-
-![Barre de navigation d'un utilisateur connecté, avec le message « Vous êtes connecté. »](screenshots/s11-connexion.png)
-
-![Page 403 quand un auteur ouvre la modification de l'article d'un autre auteur](screenshots/s11-interdit.png)
-
-### Session 12
-
-![Page 403 « Réservé aux administrateurs. » pour un compte auteur sur /admin/tags](screenshots/s12-admin-interdit.png)
-
-![Barre de navigation d'un compte auteur, sans les liens Catégories et Tags](screenshots/s12-menu-auteur.png)
-
-### Session 13
-
-![Postman : réponse JSON de GET /api/posts?per_page=2, avec data, links et meta](screenshots/s13-postman-liste.png)
-
-![Postman : réponse 422 de GET /api/posts?per_page=500, avec le message en français](screenshots/s13-postman-422.png)
-
-### Session 14
-
-![Postman : POST /api/posts avec un jeton Bearer, onglet Body, réponse 201 Created](screenshots/s14-postman-201.png)
-
-![Postman : PUT sur l'article d'un autre auteur, réponse 403](screenshots/s14-postman-403.png)
-## Comparaison avec le starter kit Livewire
-
-| Critère | Mini-CMS (authentification manuelle) | Starter kit Livewire |
-|---|---|---|
-| Routes d'authentification | Déclarées dans `routes/web.php` (`/inscription`, `/connexion`, `/deconnexion`). | Déclarées par Fortify depuis son paquet; elles n'apparaissent pas dans `routes/web.php`. |
-| Inscription | `RegisterController` valide les champs et crée le compte avec `Hash::make`. | `app/Actions/Fortify/CreateNewUser.php` valide et crée le compte. |
-| Connexion | `LoginController::store` utilise `Auth::attempt` puis régénère la session. | Contrôleur Fortify et vue `resources/views/pages/auth/login.blade.php`. |
-| Déconnexion | `LoginController::destroy` appelle `logout`, `invalidate` et `regenerateToken`. | Route Fortify; les mêmes opérations sont dans `app/Livewire/Actions/Logout.php`. |
-| Limitation des tentatives | Aucune limitation configurée dans Mini-CMS. | 5 tentatives par minute par e-mail et adresse IP. |
-| Mot de passe oublié | Non disponible. | Pris en charge par `Features::resetPasswords()` dans `config/fortify.php`. |
-| Vérification de l'e-mail | Non disponible. | `Features::emailVerification()`, `MustVerifyEmail` et middleware `verified`. |
-| Double authentification | Non disponible. | Prise en charge par `Features::twoFactorAuthentication()` et les passkeys. |
-| Rôles et autorisations | Rôle `role`, Gates, `PostPolicy` et middleware `admin` écrits dans le projet. | À écrire dans l'application; Fortify ne crée pas les rôles. |
-| Tests | Pest : `AuthTest`, `AuthorizationTest`, `AdminAccessTest` et `PostVisibilityTest`. | 10 fichiers de tests Feature écrits avec PHPUnit dans le dépôt du kit. |
-
-Dans un vrai projet, je garderais du kit la limitation des tentatives, la réinitialisation de mot de passe et la vérification d'adresse e-mail, car elles ajoutent des protections utiles sans demander de réécrire tout le parcours d'authentification. Je conserverais quand même les règles de rôles et d'accès dans le code de l'application, puisque le kit ne les définit pas.
+L'API sert aussi à des clients qui ne gardent pas une session de navigateur, comme Postman ou un script. Un jeton Bearer identifie chaque requête et peut être révoqué individuellement à la déconnexion, sans invalider les sessions web de l'utilisateur.
