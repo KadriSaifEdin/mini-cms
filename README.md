@@ -173,3 +173,20 @@ Back-office des catégories et des tags, messages de validation en français, pa
 ![Barre de navigation d'un utilisateur connecté, avec le message « Vous êtes connecté. »](screenshots/s11-connexion.png)
 
 ![Page 403 quand un auteur ouvre la modification de l'article d'un autre auteur](screenshots/s11-interdit.png)
+
+## Comparaison avec le starter kit Livewire
+
+| Critère | Mini-CMS (authentification manuelle) | Starter kit Livewire |
+|---|---|---|
+| Routes d'authentification | Déclarées dans `routes/web.php` (`/inscription`, `/connexion`, `/deconnexion`). | Déclarées par Fortify depuis son paquet; elles n'apparaissent pas dans `routes/web.php`. |
+| Inscription | `RegisterController` valide les champs et crée le compte avec `Hash::make`. | `app/Actions/Fortify/CreateNewUser.php` valide et crée le compte. |
+| Connexion | `LoginController::store` utilise `Auth::attempt` puis régénère la session. | Contrôleur Fortify et vue `resources/views/pages/auth/login.blade.php`. |
+| Déconnexion | `LoginController::destroy` appelle `logout`, `invalidate` et `regenerateToken`. | Route Fortify; les mêmes opérations sont dans `app/Livewire/Actions/Logout.php`. |
+| Limitation des tentatives | Aucune limitation configurée dans Mini-CMS. | 5 tentatives par minute par e-mail et adresse IP. |
+| Mot de passe oublié | Non disponible. | Pris en charge par `Features::resetPasswords()` dans `config/fortify.php`. |
+| Vérification de l'e-mail | Non disponible. | `Features::emailVerification()`, `MustVerifyEmail` et middleware `verified`. |
+| Double authentification | Non disponible. | Prise en charge par `Features::twoFactorAuthentication()` et les passkeys. |
+| Rôles et autorisations | Rôle `role`, Gates, `PostPolicy` et middleware `admin` écrits dans le projet. | À écrire dans l'application; Fortify ne crée pas les rôles. |
+| Tests | Pest : `AuthTest`, `AuthorizationTest`, `AdminAccessTest` et `PostVisibilityTest`. | 10 fichiers de tests Feature écrits avec PHPUnit dans le dépôt du kit. |
+
+Dans un vrai projet, je garderais du kit la limitation des tentatives, la réinitialisation de mot de passe et la vérification d'adresse e-mail, car elles ajoutent des protections utiles sans demander de réécrire tout le parcours d'authentification. Je conserverais quand même les règles de rôles et d'accès dans le code de l'application, puisque le kit ne les définit pas.
