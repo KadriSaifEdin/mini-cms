@@ -2,7 +2,7 @@
 
 ## État général
 
-Session 11 et le défi implémentés et testés. Les quatre commits avant livrable sont créés dans l’ordre. README/tag/push du livrable en attente.
+Session 11 terminée et publiée. Session 12 tâches 1 à 5 et défi implémentés/testés; arrêt au début du livrable, avant captures, README final, tag et push.
 
 ## Session 11
 
@@ -44,3 +44,17 @@ Session 11 et le défi implémentés et testés. Les quatre commits avant livrab
 - Le test standard `php artisan test` n’a pas pu lire le bootstrap à cause de `is_readable()` qui retourne faux sur les fichiers du dépôt sous cet environnement. La suite a été lancée avec un fichier PHPUnit temporaire sans ce bootstrap redondant; les 68 tests ont passé. Le fichier temporaire a été supprimé.
 - Commits S11 avant livrable: `a0493a1` (auth/écritures), `a6f150d` (Gate), `3f3a917` (Policy), `a7f97b6` (Défi).
 - `lab-06` et le push restent à faire dans le livrable.
+
+## Session 12
+
+| ID | Exigence | État | Notes |
+|---|---|---|---|
+| S12-T01 | Middleware `admin` sur `/admin` | VALIDATED | 12 routes admin et auteur refusé; commit `f967981`. |
+| S12-T02 | Gate `manage-tags` dans contrôleur, requests et menu | VALIDATED | Commit `a844db7`. |
+| S12-T03 | Policy `view/create/update/delete` et scope `visibleTo` | VALIDATED | Brouillons visibles par auteur/admin seulement; commit `c0eefc6`. |
+| S12-T04 | Tests d'accès admin et visibilité | VALIDATED | AdminAccessTest 7, PostVisibilityTest 5; commit `0361b75`. |
+| S12-T05 | Comparaison Livewire dans README | VALIDATED | 10 critères et comparaison rédigée; commit `b4f944d`. |
+| S12-T06 | Défi gestion rôles, Gate::before, note | VALIDATED | 14 routes admin, UserRoleTest 2; commits `ee2b1bb`, `75acc44`, `3c45436`. |
+| S12-T07 | Captures, README final, commit/tag/push | IN PROGRESS | Deux captures reçues et README actualisé; commit/tag/push à terminer. |
+
+Tests Session 12: Pest 85 passés, 229 assertions. Le runner standard n'a pas pu lire son bootstrap; exécution réussie via configuration temporaire supprimée ensuite.
