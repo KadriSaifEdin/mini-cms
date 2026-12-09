@@ -10,6 +10,9 @@
     <x-navbar />
 
     <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-8">
+        @if (session('status'))
+            <x-alert type="success" class="mb-6">{{ session('status') }}</x-alert>
+        @endif
         @if (config('site.read_only'))
             <x-alert type="warning" title="Site en lecture seule" class="mb-6">
                 Les modifications sont désactivées pour le moment.

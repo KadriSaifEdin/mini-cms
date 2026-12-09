@@ -2,11 +2,12 @@
 
 use App\Models\Category;
 use App\Models\Post;
-use App\Models\Tag;
 use App\Models\User;
+use App\Models\Tag;
 
 beforeEach(function () {
     $this->withoutVite();
+    $this->actingAs(User::factory()->admin()->create());
 });
 
 it('lists posts with their category, author and tags without lazy loading', function () {
